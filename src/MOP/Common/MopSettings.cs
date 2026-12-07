@@ -148,7 +148,6 @@ internal static class MopSettings
 
 	private static int originalMasterTextureLimit;
 	private static int originalAntiAliasing;
-	private static ShadowQuality originalShadows;
 	private static BlendWeights originalBlendWeights;
 	private static int originalMaxLod;
 	private static int originalParticleBudget;
@@ -176,7 +175,6 @@ internal static class MopSettings
 				originalSoftVegetation = QualitySettings.softVegetation;
 				originalMasterTextureLimit = QualitySettings.masterTextureLimit;
 				originalAntiAliasing = QualitySettings.antiAliasing;
-				originalShadows = QualitySettings.shadows;
 				originalBlendWeights = QualitySettings.blendWeights;
 				originalMaxLod = QualitySettings.maximumLODLevel;
 				originalParticleBudget = QualitySettings.particleRaycastBudget;
@@ -193,7 +191,6 @@ internal static class MopSettings
 				QualitySettings.pixelLightCount = 0;
 				QualitySettings.anisotropicFiltering = AnisotropicFiltering.Disable;
 				QualitySettings.shadowCascades = 0;
-				QualitySettings.shadows = ShadowQuality.Disable;
 				QualitySettings.softVegetation = false;
 				QualitySettings.antiAliasing = 0;
 				QualitySettings.masterTextureLimit = 1;
@@ -211,7 +208,6 @@ internal static class MopSettings
 				QualitySettings.pixelLightCount = originalPixelLightCount;
 				QualitySettings.anisotropicFiltering = originalAniso;
 				QualitySettings.shadowCascades = originalShadowCascades;
-				QualitySettings.shadows = originalShadows;
 				QualitySettings.softVegetation = originalSoftVegetation;
 				QualitySettings.antiAliasing = originalAntiAliasing;
 				QualitySettings.masterTextureLimit = originalMasterTextureLimit;
