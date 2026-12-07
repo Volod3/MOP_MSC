@@ -51,6 +51,7 @@ internal class DynamicDrawDistance : MonoBehaviour
 				if (MopSettings.LowEnd)
 				{
 					lowEndWasActive = true;
+					MopSettings.LowEndTick();
 					if ((Object)(object)mainCamera != (Object)null && mainCamera.farClipPlane > MopSettings.LowEndMaxDrawDistance)
 					{
 						mainCamera.farClipPlane = MopSettings.LowEndMaxDrawDistance;

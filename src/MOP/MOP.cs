@@ -66,6 +66,10 @@ public class MOP : Mod
 
 	internal static SettingsSliderInt LowEndDrawDistance;
 
+	internal static SettingsSliderInt LowEndTargetFps;
+
+	internal static SettingsCheckBox LowEndDisableClouds;
+
 	internal static SettingsDropDownList GameResolution;
 
 	private SettingsText modeWarningText;
@@ -188,8 +192,10 @@ public class MOP : Mod
 		Settings.AddText("MOP will adjust the draw distance, according to the current situation\n(ex. lower it while inside of a building).");
 		Settings.AddHeader("LOW-END PC MODE");
 		LowEndMode = Settings.AddCheckBox("lowEndMode", "LOW-END PC MODE", false, (Action)MopSettings.UpdateLowEnd);
-		Settings.AddText("For weak laptops (especially in WreckMP multiplayer). Lowers shadows, draw distance and some graphics quality, and disables skidmarks. Does NOT despawn items or vehicles, so multiplayer sync is not affected. Turn it off to restore the original graphics settings.");
-		LowEndDrawDistance = Settings.AddSlider("lowEndDrawDistance", "LOW-END MAX DRAW DISTANCE (METERS)", 100, 2000, 600, (Action)null, (string[])null);
+		Settings.AddText("For weak laptops (especially in WreckMP multiplayer). Disables shadows, clouds and skidmarks, lowers texture quality, draw distance and LOD, adds fog and caps FPS. Does NOT despawn items or vehicles, so multiplayer sync is not affected. Turn it off to restore the original graphics settings.");
+		LowEndDrawDistance = Settings.AddSlider("lowEndDrawDistance", "LOW-END MAX DRAW DISTANCE (METERS)", 100, 2000, 350, (Action)MopSettings.UpdateLowEnd, (string[])null);
+		LowEndTargetFps = Settings.AddSlider("lowEndTargetFps", "LOW-END TARGET FPS", 20, 60, 40, (Action)MopSettings.UpdateFramerateLimiter, (string[])null);
+		LowEndDisableClouds = Settings.AddCheckBox("lowEndDisableClouds", "LOW-END: DISABLE CLOUDS", true, (Action)MopSettings.UpdateLowEnd);
 		GameResolution = Settings.AddDropDownList("", "RESOLUTION", list.ToArray(), num, (Action)delegate
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
