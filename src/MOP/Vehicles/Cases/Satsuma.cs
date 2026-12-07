@@ -520,7 +520,8 @@ internal class Satsuma : Vehicle
 		{
 			ExceptionManager.New(ex22, isCritical: false, "SATSUMA_DRIVER_HEAD_PIVOT_FAILURE");
 		}
-		if (MopSettings.Mode != PerformanceMode.Safe && IsActive)
+		// У WreckMP цикл MOP не вмикає транспорт назад, тому й не вимикаємо
+		if (MopSettings.Mode != PerformanceMode.Safe && IsActive && !CompatibilityManager.IsWreckMP)
 		{
 			ForceToggleUnityCar(enabled: false);
 		}
@@ -528,7 +529,10 @@ internal class Satsuma : Vehicle
 		{
 			ToggledItemsListGenerator.CreateSatsumaList(disableableObjects);
 		}
-		rb.isKinematic = true;
+		if (!CompatibilityManager.IsWreckMP)
+		{
+			rb.isKinematic = true;
+		}
 	}
 
 	internal override void ToggleActive(bool enabled)

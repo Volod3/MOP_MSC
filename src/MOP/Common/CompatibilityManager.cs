@@ -49,7 +49,8 @@ internal static class CompatibilityManager
 			foreach (System.Reflection.Assembly a in System.AppDomain.CurrentDomain.GetAssemblies())
 			{
 				string n = a.GetName().Name;
-				if (n != null && n.IndexOf("WreckMP", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+				// Саме WreckMP: бібліотека WreckMP_Ref лежить у модах і в одиночній грі
+				if (n == "WreckMP") return true;
 			}
 			if (GameObject.Find("WreckMPManager") != null || GameObject.Find("WreckMP") != null) return true;
 		}
